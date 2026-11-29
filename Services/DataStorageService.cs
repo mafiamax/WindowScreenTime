@@ -247,11 +247,11 @@ public class DataStorageService
     /// Yedek dosyasını okur ve doğrular. Hiçbir veriyi değiştirmez. Geçersiz tarihli veya negatif süreli
     /// kayıtlar ile hiç süre içermeyen günler ayıklanır.
     /// </summary>
-    /// <exception cref="InvalidDataException">Dosya geçerli bir WindowScreenTime yedeği değilse
+    /// <exception cref="InvalidDataException">Dosya geçerli bir Windows Screen Time yedeği değilse
     /// (mesaj kullanıcıya gösterilebilir).</exception>
     public static BackupData ReadBackup(string filePath)
     {
-        const string NotABackup = "Seçilen dosya geçerli bir WindowScreenTime yedeği değil.";
+        const string NotABackup = "Seçilen dosya geçerli bir Windows Screen Time yedeği değil.";
 
         BackupData? backup;
         try

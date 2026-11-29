@@ -22,6 +22,8 @@
     <SolidColorBrush x:Key="ButtonPressedBgBrush" Color="#E5E7EB"/>
     <SolidColorBrush x:Key="ButtonSelectedBgBrush" Color="#2563EB"/>
     <SolidColorBrush x:Key="ButtonSelectedFgBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="ButtonSelectedHoverBgBrush" Color="#1D4ED8"/>
+    <SolidColorBrush x:Key="ButtonSelectedPressedBgBrush" Color="#1E40AF"/>
     <SolidColorBrush x:Key="DangerBorderBrush" Color="#FCA5A5"/>
     <SolidColorBrush x:Key="DangerFgBrush" Color="#B91C1C"/>
 

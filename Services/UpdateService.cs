@@ -52,7 +52,7 @@ public static class UpdateService
                 {
                     System.Windows.MessageBox.Show(
                         $"Kullandığınız sürüm güncel (v{currentVerStr}).\nGitHub üzerinde henüz daha yeni bir sürüm yayınlanmamış.",
-                        "WindowScreenTime - Güncelleme Kontrolü",
+                        "Windows Screen Time - Güncelleme Kontrolü",
                         MessageBoxButton.OK,
                         MessageBoxImage.Information);
                 }
@@ -104,8 +104,8 @@ public static class UpdateService
                     : $"\n\nSürüm Notları:\n{cleanNotes}";
 
                 var ask = System.Windows.MessageBox.Show(
-                    $"Yeni bir WindowScreenTime sürümü mevcut!\n\nMevcut Sürüm: v{currentVerStr}\nYeni Sürüm: v{remoteVersion}{notesSummary}\n\nŞimdi indirip güncellemek ister misiniz?",
-                    "WindowScreenTime - Yeni Güncelleme Mevcut",
+                    $"Yeni bir Windows Screen Time sürümü mevcut!\n\nMevcut Sürüm: v{currentVerStr}\nYeni Sürüm: v{remoteVersion}{notesSummary}\n\nŞimdi indirip güncellemek ister misiniz?",
+                    "Windows Screen Time - Yeni Güncelleme Mevcut",
                     MessageBoxButton.YesNo,
                     MessageBoxImage.Information);
 
@@ -124,8 +124,8 @@ public static class UpdateService
             else if (isManualCheck)
             {
                 System.Windows.MessageBox.Show(
-                    $"WindowScreenTime güncel!\nMevcut sürümünüz: v{currentVerStr}",
-                    "WindowScreenTime - Güncelleme Kontrolü",
+                    $"Windows Screen Time güncel!\nMevcut sürümünüz: v{currentVerStr}",
+                    "Windows Screen Time - Güncelleme Kontrolü",
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
             }
@@ -136,7 +136,7 @@ public static class UpdateService
             {
                 System.Windows.MessageBox.Show(
                     $"GitHub üzerinden güncelleme kontrolü yapılırken bağlantı hatası oluştu:\n{ex.Message}",
-                    "WindowScreenTime - Güncelleme Hatası",
+                    "Windows Screen Time - Güncelleme Hatası",
                     MessageBoxButton.OK,
                     MessageBoxImage.Warning);
             }
@@ -200,7 +200,7 @@ public static class UpdateService
                 var open = System.Windows.MessageBox.Show(
                     "İndirilen güncelleme dosyası doğrulanamadı (SHA-256 özeti eşleşmiyor) ve çalıştırılmadı.\n\n" +
                     "Sürüm sayfasını tarayıcıda açıp güncellemeyi elle indirmek ister misiniz?",
-                    "WindowScreenTime - Güncelleme Doğrulanamadı",
+                    "Windows Screen Time - Güncelleme Doğrulanamadı",
                     MessageBoxButton.YesNo,
                     MessageBoxImage.Warning);
                 if (open == MessageBoxResult.Yes)
@@ -228,7 +228,7 @@ public static class UpdateService
         {
             System.Windows.MessageBox.Show(
                 $"Güncelleme paketi indirilirken hata oluştu:\n{ex.Message}",
-                "WindowScreenTime",
+                App.DisplayName,
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
         }

@@ -12,6 +12,16 @@ Yazım kuralları:
 
 ---
 
+## Yayınlanmamış
+
+İyileştirmeler:
+- Uygulamanın adı her yerde arayüzdeki gibi "Windows Screen Time" olarak görünüyor: masaüstü ve Başlat menüsü kısayolları, Ayarlar → Uygulamalar listesi, saatin yanındaki simgenin ipucu, Görev Yöneticisi, bildirimler ve kurulum sihirbazı. Güncellemede eski adlı kısayollar kendiliğinden silinir; geçmiş ve ayarlar aynen korunur
+
+Düzeltmeler:
+- Grafikte seçili olan "Son 7/14/30 Gün" düğmesinin (ve geri yükleme onayındaki "Devam" düğmesinin) üzerine gelince yazı artık okunur kalıyor; düğme mavi görünümünü koruyor
+
+---
+
 ## Sürüm 1.5.0 (27 Kasım 2026)
 
 Yenilikler:

@@ -11,8 +11,9 @@
     <ApplicationIcon>..\Assets\app.ico</ApplicationIcon>
     <AssemblyName>WindowScreenTime_Setup</AssemblyName>
     <RootNamespace>WindowScreenTime.Setup</RootNamespace>
-    <Title>WindowScreenTime Setup</Title>
-    <Product>WindowScreenTime Installer</Product>
+    <Title>Windows Screen Time Kurulum</Title>
+    <AssemblyTitle>Windows Screen Time Kurulum</AssemblyTitle>
+    <Product>Windows Screen Time Kurulum</Product>
     <Company>Erhan.M</Company>
     <Copyright>Copyright (c) 2026 Erhan.M</Copyright>
     <Version>1.5.0</Version>

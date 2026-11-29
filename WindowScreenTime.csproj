@@ -12,9 +12,9 @@
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <AssemblyName>WindowScreenTime</AssemblyName>
     <RootNamespace>WindowScreenTime</RootNamespace>
-    <Title>WindowScreenTime</Title>
-    <AssemblyTitle>WindowScreenTime</AssemblyTitle>
-    <Product>WindowScreenTime</Product>
+    <Title>Windows Screen Time</Title>
+    <AssemblyTitle>Windows Screen Time</AssemblyTitle>
+    <Product>Windows Screen Time</Product>
     <Company>Erhan.M</Company>
     <Copyright>Copyright (c) 2026 Erhan.M</Copyright>
     <Description>Windows 11 Ekran ve Kullanım Süresi Takipçisi</Description>

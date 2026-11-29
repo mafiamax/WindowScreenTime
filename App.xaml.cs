@@ -17,6 +17,9 @@ public partial class App : System.Windows.Application
     private const string MutexName = @"Global\WindowScreenTime_SingleInstance_Mutex";
     private const string UninstallRegKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\WindowScreenTime";
 
+    /// <summary>Kullanıcının gördüğü ad (exe, klasör, kayıt defteri gibi teknik adlar boşluksuz kalır).</summary>
+    public const string DisplayName = "Windows Screen Time";
+
     private Mutex? _instanceMutex;
     private InstanceSignals? _instanceSignals;
     private Forms.NotifyIcon? _notifyIcon;
@@ -54,8 +57,8 @@ public partial class App : System.Windows.Application
             if (!startMinimized && !InstanceSignals.SignalShowWindow())
             {
                 System.Windows.MessageBox.Show(
-                    "WindowScreenTime zaten arka planda (Sistem Tepsisinde) çalışıyor.",
-                    "WindowScreenTime",
+                    $"{DisplayName} zaten arka planda (Sistem Tepsisinde) çalışıyor.",
+                    DisplayName,
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
             }
@@ -97,8 +100,8 @@ public partial class App : System.Windows.Application
     private static void RunUninstaller()
     {
         var confirm = System.Windows.MessageBox.Show(
-            "WindowScreenTime uygulamasını bilgisayarınızdan kaldırmak istediğinize emin misiniz?\n\n(Not: Geçmiş kullanım verileriniz silinmez, korunur.)",
-            "WindowScreenTime Kaldırma Sihirbazı",
+            $"{DisplayName} uygulamasını bilgisayarınızdan kaldırmak istediğinize emin misiniz?\n\n(Not: Geçmiş kullanım verileriniz silinmez, korunur.)",
+            $"{DisplayName} Kaldırma Sihirbazı",
             MessageBoxButton.YesNo,
             MessageBoxImage.Question);
 
@@ -127,11 +130,19 @@ public partial class App : System.Windows.Application
                 }
             }
 
-            // Kısayolları temizle
-            string desktopLnk = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "WindowScreenTime.lnk");
-            string startMenuLnk = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "WindowScreenTime.lnk");
-            if (File.Exists(desktopLnk)) File.Delete(desktopLnk);
-            if (File.Exists(startMenuLnk)) File.Delete(startMenuLnk);
+            // Kısayolları temizle: yeni ("Windows Screen Time.lnk") ve 1.5.x öncesi ("WindowScreenTime.lnk") adlar
+            foreach (string dir in new[]
+            {
+                Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
+                Environment.GetFolderPath(Environment.SpecialFolder.Programs)
+            })
+            {
+                foreach (string name in new[] { DisplayName + ".lnk", "WindowScreenTime.lnk" })
+                {
+                    string lnk = Path.Combine(dir, name);
+                    if (File.Exists(lnk)) File.Delete(lnk);
+                }
+            }
 
             // Başlangıç klasöründeki kısayol (.lnk) ve eski sürümlerden kalan .cmd dosyası
             StartupShortcutService.SetEnabled(false);
@@ -142,8 +153,8 @@ public partial class App : System.Windows.Application
             string installDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "WindowScreenTime");
 
             System.Windows.MessageBox.Show(
-                "WindowScreenTime başarıyla kaldırıldı.",
-                "WindowScreenTime",
+                $"{DisplayName} başarıyla kaldırıldı.",
+                DisplayName,
                 MessageBoxButton.OK,
                 MessageBoxImage.Information);
 
@@ -162,7 +173,7 @@ public partial class App : System.Windows.Application
         {
             System.Windows.MessageBox.Show(
                 $"Kaldırma sırasında hata oluştu:\n{ex.Message}",
-                "WindowScreenTime",
+                DisplayName,
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
         }
@@ -230,7 +241,7 @@ public partial class App : System.Windows.Application
         {
             Icon = _trayIconHandle,
             Visible = true,
-            Text = "WindowScreenTime - Bugün: 0 dk",
+            Text = $"{DisplayName} - Bugün: 0 dk",
             ContextMenuStrip = contextMenu
         };
 
@@ -289,7 +300,7 @@ public partial class App : System.Windows.Application
 
         var today = Tracker.GetTodayUsage();
         string statusText = $"Bugün: {today.ActiveFormatted}";
-        string fullTip = $"WindowScreenTime\n{statusText}";
+        string fullTip = $"{DisplayName}\n{statusText}";
 
         if (fullTip.Length >= 63)
             fullTip = fullTip[..62];
@@ -388,7 +399,7 @@ public partial class App : System.Windows.Application
     {
         _notifyIcon?.ShowBalloonTip(
             2500,
-            "WindowScreenTime",
+            DisplayName,
             "Uygulama arka planda süre takibine devam ediyor.",
             Forms.ToolTipIcon.Info);
     }

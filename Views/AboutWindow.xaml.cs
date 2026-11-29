@@ -106,7 +106,7 @@ public partial class AboutWindow : Window
         {
             System.Windows.MessageBox.Show(
                 $"Veri klasörü açılamadı:\n{_dataDirectory}\n\n{ex.Message}",
-                "WindowScreenTime",
+                App.DisplayName,
                 MessageBoxButton.OK,
                 MessageBoxImage.Warning);
         }

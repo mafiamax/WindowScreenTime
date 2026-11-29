@@ -12,7 +12,13 @@ namespace WindowScreenTime.Setup;
 
 public partial class SetupWindow : Window
 {
+    // Kayıt defteri anahtarı, klasörler ve exe adı boşluksuz kalır (teknik adlar); kullanıcının gördüğü ad boşluklu.
     private const string UninstallRegPath = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\WindowScreenTime";
+    private const string DisplayName = "Windows Screen Time";
+    private const string ShortcutFileName = "Windows Screen Time.lnk";
+    // 1.5.x ve öncesinin kısayol adı. Ana uygulamadaki kaldırıcı (App.xaml.cs) da her iki adı siler.
+    private const string LegacyShortcutFileName = "WindowScreenTime.lnk";
+    private const string ShortcutDescription = "Windows 11 Ekran ve Kullanım Süresi Takipçisi";
     private readonly string _installDir;
 
     public SetupWindow()
@@ -29,7 +35,7 @@ public partial class SetupWindow : Window
         string version = v == null ? "" : $"v{v.Major}.{v.Minor}.{Math.Max(0, v.Build)}";
         if (version.Length > 0)
         {
-            Title = $"WindowScreenTime {version} Kurulum Sihirbazı";
+            Title = $"{DisplayName} {version} Kurulum Sihirbazı";
             SubtitleText.Text = $"Windows 11 Ekran ve Kullanım Süresi Takipçisi ({version})";
         }
     }
@@ -69,20 +75,21 @@ public partial class SetupWindow : Window
             string installedExe = Path.Combine(_installDir, "WindowScreenTime.exe");
 
             StatusText.Text = "Kısayollar ve sistem kayıtları oluşturuluyor...";
+            string desktopDir = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+            string startMenuDir = Environment.GetFolderPath(Environment.SpecialFolder.Programs);
+
+            // 1.5.x ve öncesinin boşluksuz adlı kısayolları silinir; yoksa güncellemeden sonra iki simge olur.
+            DeleteFileQuietly(Path.Combine(desktopDir, LegacyShortcutFileName));
+            DeleteFileQuietly(Path.Combine(startMenuDir, LegacyShortcutFileName));
+
             if (createDesktop)
             {
-                string desktopLnk = Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
-                    "WindowScreenTime.lnk");
-                CreateShortcut(desktopLnk, installedExe, _installDir, "Windows 11 Ekran ve Kullanım Süresi Takipçisi");
+                CreateShortcut(Path.Combine(desktopDir, ShortcutFileName), installedExe, _installDir, ShortcutDescription);
             }
 
             if (createStartMenu)
             {
-                string startMenuLnk = Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.Programs),
-                    "WindowScreenTime.lnk");
-                CreateShortcut(startMenuLnk, installedExe, _installDir, "Windows 11 Ekran ve Kullanım Süresi Takipçisi");
+                CreateShortcut(Path.Combine(startMenuDir, ShortcutFileName), installedExe, _installDir, ShortcutDescription);
             }
 
             RegisterUninstaller(installedExe);
@@ -101,8 +108,8 @@ public partial class SetupWindow : Window
             else
             {
                 MessageBox.Show(
-                    "WindowScreenTime bilgisayarınıza başarıyla kuruldu!",
-                    "WindowScreenTime Kurulumu",
+                    $"{DisplayName} bilgisayarınıza başarıyla kuruldu!",
+                    $"{DisplayName} Kurulumu",
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
             }
@@ -114,7 +121,7 @@ public partial class SetupWindow : Window
             StatusText.Text = "Kurulum sırasında hata oluştu.";
             MessageBox.Show(
                 $"Kurulum tamamlanamadı:\n{ex.Message}",
-                "WindowScreenTime Kurulum Hatası",
+                $"{DisplayName} Kurulum Hatası",
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
             InstallBtn.IsEnabled = true;
@@ -172,7 +179,7 @@ public partial class SetupWindow : Window
             using var key = Registry.CurrentUser.CreateSubKey(UninstallRegPath);
             if (key == null) return;
 
-            key.SetValue("DisplayName", "WindowScreenTime");
+            key.SetValue("DisplayName", DisplayName);
             key.SetValue("DisplayVersion", GetInstalledVersion(installedExe));
             key.SetValue("Publisher", "Erhan.M");
             key.SetValue("DisplayIcon", installedExe);
@@ -207,6 +214,18 @@ public partial class SetupWindow : Window
 
         var own = Assembly.GetExecutingAssembly().GetName().Version;
         return own == null ? "1.0.0" : $"{own.Major}.{own.Minor}.{Math.Max(0, own.Build)}";
+    }
+
+    private static void DeleteFileQuietly(string path)
+    {
+        try
+        {
+            if (File.Exists(path)) File.Delete(path);
+        }
+        catch
+        {
+            // Yoksay
+        }
     }
 
     /// <summary>

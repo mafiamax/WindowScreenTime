@@ -1,7 +1,7 @@
 <Window x:Class="WindowScreenTime.Setup.SetupWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="WindowScreenTime Kurulum Sihirbazı"
+        Title="Windows Screen Time Kurulum Sihirbazı"
         Width="520"
         Height="380"
         ResizeMode="NoResize"
@@ -81,7 +81,7 @@
 
         <!-- Başlık -->
         <StackPanel Grid.Row="0" Margin="0,0,0,18">
-            <TextBlock Text="WindowScreenTime Kurulumu"
+            <TextBlock Text="Windows Screen Time Kurulumu"
                        FontSize="22"
                        FontWeight="Bold"
                        Foreground="#F3F4F6"/>
@@ -132,7 +132,7 @@
                       Margin="0,0,0,10"
                       Cursor="Hand"/>
             <CheckBox x:Name="LaunchAfterInstallCheck"
-                      Content="Kurulum tamamlandığında WindowScreenTime'ı başlat"
+                      Content="Kurulum tamamlandığında Windows Screen Time'ı başlat"
                       IsChecked="True"
                       Foreground="#F3F4F6"
                       FontSize="13"

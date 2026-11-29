@@ -49,11 +49,40 @@
                 </Setter>
             </Style>
 
-            <!-- Grafik aralığı gibi seçili durumdaki düğmeler -->
+            <!-- Grafik aralığı gibi seçili durumdaki (mavi) düğmeler. Kendi şablonu vardır: üzerine gelince /
+                 basılınca seçili mavinin başka bir tonu kullanılır, yazı her zaman beyaz ve okunur kalır
+                 (ModernButtonStyle'ın açık gri hover zemini beyaz yazıyı okunmaz yapıyordu). -->
             <Style x:Key="SelectedButtonStyle" TargetType="Button" BasedOn="{StaticResource ModernButtonStyle}">
                 <Setter Property="Background" Value="{DynamicResource ButtonSelectedBgBrush}"/>
                 <Setter Property="Foreground" Value="{DynamicResource ButtonSelectedFgBrush}"/>
                 <Setter Property="BorderBrush" Value="{DynamicResource ButtonSelectedBgBrush}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="border"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="6"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="border" Property="Background" Value="{DynamicResource ButtonSelectedHoverBgBrush}"/>
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource ButtonSelectedHoverBgBrush}"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="border" Property="Background" Value="{DynamicResource ButtonSelectedPressedBgBrush}"/>
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource ButtonSelectedPressedBgBrush}"/>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter TargetName="border" Property="Opacity" Value="0.55"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
             </Style>
         </ResourceDictionary>
     </Application.Resources>

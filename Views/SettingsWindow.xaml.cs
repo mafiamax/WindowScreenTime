@@ -144,7 +144,7 @@ public partial class SettingsWindow : Window
         var dialog = new Microsoft.Win32.SaveFileDialog
         {
             Title = "Verileri yedekle",
-            Filter = "WindowScreenTime yedeği (*.json)|*.json",
+            Filter = "Windows Screen Time yedeği (*.json)|*.json",
             DefaultExt = ".json",
             AddExtension = true,
             InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
@@ -179,7 +179,7 @@ public partial class SettingsWindow : Window
         var dialog = new Microsoft.Win32.OpenFileDialog
         {
             Title = "Geri yüklenecek yedeği seçin",
-            Filter = "WindowScreenTime yedeği (*.json)|*.json|Tüm dosyalar (*.*)|*.*",
+            Filter = "Windows Screen Time yedeği (*.json)|*.json|Tüm dosyalar (*.*)|*.*",
             InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
             CheckFileExists = true
         };
