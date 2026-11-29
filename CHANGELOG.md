@@ -12,7 +12,7 @@ Yazım kuralları:
 
 ---
 
-## Yayınlanmamış
+## Sürüm 1.5.1 (29 Kasım 2026)
 
 İyileştirmeler:
 - Uygulamanın adı her yerde arayüzdeki gibi "Windows Screen Time" olarak görünüyor: masaüstü ve Başlat menüsü kısayolları, Ayarlar → Uygulamalar listesi, saatin yanındaki simgenin ipucu, Görev Yöneticisi, bildirimler ve kurulum sihirbazı. Güncellemede eski adlı kısayollar kendiliğinden silinir; geçmiş ve ayarlar aynen korunur
