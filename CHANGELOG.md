@@ -7,12 +7,12 @@ Yazım kuralları:
 - Her sürüm `## Sürüm X.Y.Z (gün Ay yıl)` başlığıyla başlar; en yeni sürüm en üstte yer alır.
 - Başlıktaki sürüm, `WindowScreenTime.csproj` içindeki `<Version>` ve yayın etiketi (`vX.Y.Z`) ile aynı olmalıdır.
 - Maddeler kısa, kullanıcının anlayacağı dilde ve `- ` ile yazılır.
-- Henüz yayınlanmamış değişiklikler `## Yayınlanmamış` başlığı altında toplanır; yayından önce bu başlık
+- Henüz yayınlanmamış değişiklikler `## Sürüm 1.5.2 (2 Aralık 2026)` başlığı altında toplanır; yayından önce bu başlık
   yeni sürüm numarasıyla değiştirilir.
 
 ---
 
-## Yayınlanmamış
+## Sürüm 1.5.2 (2 Aralık 2026)
 
 Düzeltmeler:
 - Günlük Geçmiş tablosunda sütun başlığına tıklayınca sıralama artık doğru: tarihler takvim sırasıyla, süreler ve saatler gerçek değerleriyle sıralanıyor ("45 dk" artık "2 sa 10 dk"dan büyük sayılmıyor). Seçilen sıralama tablo yenilendiğinde de korunuyor
