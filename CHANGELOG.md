@@ -12,6 +12,19 @@ Yazım kuralları:
 
 ---
 
+## Yayınlanmamış
+
+Düzeltmeler:
+- Günlük Geçmiş tablosunda sütun başlığına tıklayınca sıralama artık doğru: tarihler takvim sırasıyla, süreler ve saatler gerçek değerleriyle sıralanıyor ("45 dk" artık "2 sa 10 dk"dan büyük sayılmıyor). Seçilen sıralama tablo yenilendiğinde de korunuyor
+- "Verileri Geri Yükle" düğmesinin açıklaması güncellendi (bugün için yedekteki süre daha uzunsa o kullanılır)
+
+İyileştirmeler:
+- Tema, boşta süresi, mola veya hedef değiştirilince Başlangıç klasöründeki kısayola artık gereksiz yere dokunulmuyor; kısayol yalnızca "Windows ile başlat" değişince yazılıyor
+- Ayarlar dosyası da önce geçici dosyaya yazılıp sonra yerine konuyor; ani kapanmada ayarlar bozulmuyor
+- Kaldırma sırasında kurulum klasörünün silinmesi daha güvenilir
+
+---
+
 ## Sürüm 1.5.1 (29 Kasım 2026)
 
 İyileştirmeler:

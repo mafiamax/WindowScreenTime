@@ -226,7 +226,22 @@ public partial class MainWindow : Window
         }
 
         string? selectedKey = (HistoryDataGrid.SelectedItem as DailyUsage)?.DateKey;
+
+        // DataGrid, kaynak değişince kullanıcının seçtiği sıralamayı unutur; geri uygula.
+        var sorts = HistoryDataGrid.Items.SortDescriptions.ToList();
+        var directions = HistoryDataGrid.Columns.Select(c => c.SortDirection).ToList();
+
         HistoryDataGrid.ItemsSource = items;
+
+        if (sorts.Count > 0)
+        {
+            HistoryDataGrid.Items.SortDescriptions.Clear();
+            foreach (var sort in sorts)
+                HistoryDataGrid.Items.SortDescriptions.Add(sort);
+            for (int i = 0; i < directions.Count; i++)
+                HistoryDataGrid.Columns[i].SortDirection = directions[i];
+        }
+
         if (selectedKey != null)
         {
             HistoryDataGrid.SelectedItem = items.FirstOrDefault(d => d.DateKey == selectedKey);

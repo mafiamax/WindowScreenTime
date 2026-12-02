@@ -98,7 +98,7 @@ public partial class SettingsWindow : Window
         if (_isLoadingSettings || !TryGetTagMinutes(IdleTimeoutComboBox, out int minutes)) return;
 
         _storage.Settings.IdleTimeoutMinutes = minutes;
-        _storage.SaveSettings();
+        _storage.SaveSettingsFileOnly();
         _tracker.ProcessElapsedUntilNow();
         _onSettingsChanged();
     }
@@ -108,7 +108,7 @@ public partial class SettingsWindow : Window
         if (_isLoadingSettings || !TryGetTagMinutes(BreakReminderComboBox, out int minutes)) return;
 
         _storage.Settings.BreakReminderMinutes = minutes;
-        _storage.SaveSettings();
+        _storage.SaveSettingsFileOnly();
         _onSettingsChanged();
     }
 
@@ -119,7 +119,7 @@ public partial class SettingsWindow : Window
         _storage.Settings.DailyGoalMinutes = minutes;
         // Yeni hedef için bugün yeniden bildirim gösterilebilsin
         _storage.Settings.DailyGoalNotifiedDate = null;
-        _storage.SaveSettings();
+        _storage.SaveSettingsFileOnly();
         _onSettingsChanged();
     }
 
@@ -131,7 +131,7 @@ public partial class SettingsWindow : Window
         {
             string theme = ThemeService.Normalize(item.Tag?.ToString());
             _storage.Settings.Theme = theme;
-            _storage.SaveSettings();
+            _storage.SaveSettingsFileOnly();
             ThemeService.Apply(theme);
             _onSettingsChanged();
         }

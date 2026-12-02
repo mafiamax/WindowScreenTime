@@ -163,7 +163,7 @@ public partial class App : System.Windows.Application
                 Process.Start(new ProcessStartInfo
                 {
                     FileName = "cmd.exe",
-                    Arguments = $"/C timeout /t 2 /nobreak > NUL & rmdir /s /q \"{installDir}\"",
+                    Arguments = $"/C ping -n 3 127.0.0.1 > NUL & rmdir /s /q \"{installDir}\"",
                     CreateNoWindow = true,
                     UseShellExecute = false
                 });

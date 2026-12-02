@@ -184,7 +184,7 @@
                                     Content="Verileri Geri Yükle"
                                     Style="{StaticResource ModernButtonStyle}"
                                     Padding="12,8"
-                                    ToolTip="Bir yedek dosyasındaki günleri mevcut geçmişe ekler. Zaten kaydı olan günlere ve bugüne dokunulmaz; işlemden önce mevcut veriler otomatik yedeklenir."
+                                    ToolTip="Bir yedek dosyasındaki günleri mevcut geçmişe ekler. Zaten kaydı olan geçmiş günlere dokunulmaz; bugün için yedekteki süre daha uzunsa o kullanılır. İşlemden önce mevcut veriler otomatik yedeklenir."
                                     Click="RestoreButton_Click"/>
                         </Grid>
                     </StackPanel>

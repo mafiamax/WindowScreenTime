@@ -435,13 +435,13 @@
                           CanUserDeleteRows="False"
                           CanUserResizeRows="False">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="Tarih" Binding="{Binding DisplayDate}" Width="1.35*"/>
-                        <DataGridTextColumn Header="İlk Açılış" Binding="{Binding FirstSeenFormatted}" Width="0.8*"/>
-                        <DataGridTextColumn Header="Son Aktiflik" Binding="{Binding LastSeenFormatted}" Width="0.8*"/>
-                        <DataGridTextColumn Header="Aktif Süre" Binding="{Binding ActiveFormatted}" Width="1.05*"/>
-                        <DataGridTextColumn Header="Boşta Geçen Süre" Binding="{Binding IdleFormatted}" Width="1.05*"/>
-                        <DataGridTextColumn Header="Uykuda Geçen Süre" Binding="{Binding SleepFormatted}" Width="1.05*"/>
-                        <DataGridTextColumn Header="Toplam Açık" Binding="{Binding TotalFormatted}" Width="1.0*"/>
+                        <DataGridTextColumn Header="Tarih" Binding="{Binding DisplayDate}" SortMemberPath="DateKey" Width="1.35*"/>
+                        <DataGridTextColumn Header="İlk Açılış" Binding="{Binding FirstSeenFormatted}" SortMemberPath="FirstSeenTimeOfDay" Width="0.8*"/>
+                        <DataGridTextColumn Header="Son Aktiflik" Binding="{Binding LastSeenFormatted}" SortMemberPath="LastSeenTimeOfDay" Width="0.8*"/>
+                        <DataGridTextColumn Header="Aktif Süre" Binding="{Binding ActiveFormatted}" SortMemberPath="ActiveSeconds" Width="1.05*"/>
+                        <DataGridTextColumn Header="Boşta Geçen Süre" Binding="{Binding IdleFormatted}" SortMemberPath="IdleSeconds" Width="1.05*"/>
+                        <DataGridTextColumn Header="Uykuda Geçen Süre" Binding="{Binding SleepFormatted}" SortMemberPath="SleepSeconds" Width="1.05*"/>
+                        <DataGridTextColumn Header="Toplam Açık" Binding="{Binding TotalFormatted}" SortMemberPath="TotalSeconds" Width="1.0*"/>
                     </DataGrid.Columns>
                 </DataGrid>
             </Grid>

@@ -470,7 +470,8 @@ public class DataStorageService
 
     /// <summary>
     /// Yalnızca settings.json'u yazar; Başlangıç klasörü kısayoluna dokunmaz. Kullanıcının "Windows ile
-    /// başlat" ayarıyla ilgisi olmayan otomatik kayıtlarda (mola susturma, günlük hedef bildirimi) kullanılır.
+    /// başlat" ayarıyla ilgisi olmayan kayıtlarda (Ayarlar penceresindeki diğer seçenekler, mola susturma,
+    /// günlük hedef bildirimi) kullanılır.
     /// </summary>
     public void SaveSettingsFileOnly() => WriteSettingsFile();
 
@@ -480,8 +481,11 @@ public class DataStorageService
         {
             try
             {
+                // Önce geçici dosyaya yaz, sonra yerine koy: yazma yarıda kesilirse eski ayarlar bozulmaz
                 string json = JsonSerializer.Serialize(Settings, JsonOptions);
-                File.WriteAllText(_settingsFilePath, json);
+                string tempFile = _settingsFilePath + ".tmp";
+                File.WriteAllText(tempFile, json);
+                File.Move(tempFile, _settingsFilePath, overwrite: true);
             }
             catch (Exception ex)
             {

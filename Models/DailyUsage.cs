@@ -57,6 +57,18 @@ public class DailyUsage : INotifyPropertyChanged
     [JsonIgnore]
     public string TotalFormatted => FormatDuration(ActiveSeconds + IdleSeconds);
 
+    // Tablo sütunlarının sıralama anahtarları (görünen metin yerine gerçek değere göre sıralanır)
+
+    // Saat yoksa (--:--) en büyük değer: ilk tıklamada (artan sıra, "en erken") bu günler sona düşer
+    [JsonIgnore]
+    public TimeSpan FirstSeenTimeOfDay => FirstSeen?.TimeOfDay ?? TimeSpan.MaxValue;
+
+    [JsonIgnore]
+    public TimeSpan LastSeenTimeOfDay => LastSeen?.TimeOfDay ?? TimeSpan.MaxValue;
+
+    [JsonIgnore]
+    public long TotalSeconds => ActiveSeconds + IdleSeconds;
+
     [JsonIgnore]
     public double ActiveHours => Math.Round(ActiveSeconds / 3600.0, 2);
 
