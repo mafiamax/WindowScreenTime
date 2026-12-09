@@ -187,6 +187,13 @@
                                     ToolTip="Bir yedek dosyasındaki günleri mevcut geçmişe ekler. Zaten kaydı olan geçmiş günlere dokunulmaz; bugün için yedekteki süre daha uzunsa o kullanılır. İşlemden önce mevcut veriler otomatik yedeklenir."
                                     Click="RestoreButton_Click"/>
                         </Grid>
+                        <Button x:Name="DiagnosticLogButton"
+                                Margin="0,10,0,0"
+                                Content="Tanılama Günlüğünü Aç"
+                                Style="{StaticResource ModernButtonStyle}"
+                                Padding="12,8"
+                                ToolTip="Kilit, ekran kapanması, uyku ve Boşta geçişlerinin saatlerini gösteren günlük dosyasını açar. Sürelerin neden Boşta veya Uykuda sayıldığını anlamak için kullanılabilir."
+                                Click="DiagnosticLogButton_Click"/>
                     </StackPanel>
                 </Border>
             </StackPanel>

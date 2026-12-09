@@ -62,6 +62,7 @@ public class UsageTrackerService : IDisposable
     public UsageTrackerService(DataStorageService storage)
     {
         _storage = storage;
+        DiagnosticLog.Initialize(storage.DataDirectory);
         _lastTickTime = DateTime.Now;
         _lastTickMono = Environment.TickCount64;
 
@@ -90,6 +91,10 @@ public class UsageTrackerService : IDisposable
         _lastTickTime = DateTime.Now;
         _lastTickMono = Environment.TickCount64;
         _timer.Start();
+        DiagnosticLog.Write(
+            $"Uygulama başladı (sürüm {typeof(UsageTrackerService).Assembly.GetName().Version}, " +
+            $"boşta eşiği {Math.Max(1, _storage.Settings.IdleTimeoutMinutes)} dk, " +
+            $"son girdiden beri {DiagnosticLog.Format(IdleDetector.GetIdleTime())})");
     }
 
     /// <summary>
@@ -99,6 +104,12 @@ public class UsageTrackerService : IDisposable
     /// </summary>
     public void NotifyUserPresent()
     {
+        if (_isPaused)
+        {
+            DiagnosticLog.Write(
+                $"Pencere etkinleştirildi, duraklatma zorla kaldırılıyor (kilit={_isLocked}, " +
+                $"ekran kapalı={_isDisplayOff}, uyku={_isSuspended}) — kaçırılmış bir olay olabilir");
+        }
         _isLocked = false;
         _isDisplayOff = false;
         _isSuspended = false;
@@ -129,6 +140,9 @@ public class UsageTrackerService : IDisposable
         // Zamanlayıcı uzun süre atladıysa bilgisayar Modern Standby / uykudan yeni uyanmıştır
         if (elapsed > SleepGapThreshold)
         {
+            DiagnosticLog.Write(
+                $"Zamanlayıcı atlaması: {start:HH:mm:ss} – {now:HH:mm:ss} arası ({DiagnosticLog.Format(elapsed)}) " +
+                $"Uykuda olarak yazıldı (son girdiden beri {DiagnosticLog.Format(IdleDetector.GetIdleTime())})");
             AllocateTimeAcrossMidnight(start, now, TimeBucket.Sleep);
             _isCurrentlyIdle = false;
             _activeRunStart = null;
@@ -158,6 +172,9 @@ public class UsageTrackerService : IDisposable
                 {
                     ReclassifyActiveToIdle(reclassifyFrom, start);
                 }
+                DiagnosticLog.Write(
+                    $"Boşta'ya geçildi: son girdi {lastInput:HH:mm:ss} ({DiagnosticLog.Format(idleTime)} önce), " +
+                    $"{reclassifyFrom:HH:mm:ss} itibarıyla Boşta sayılıyor");
                 _activeRunStart = null;
 
                 // Kullanıcı yeni Boşta (Idle) moduna geçtiyse yalnızca bir kez diske kaydet,
@@ -170,6 +187,10 @@ public class UsageTrackerService : IDisposable
         }
         else
         {
+            if (wasIdle)
+            {
+                DiagnosticLog.Write("Boşta'dan Aktif'e dönüldü (klavye/fare girdisi)");
+            }
             _activeRunStart ??= start;
             CheckBreakReminder(now);
             CheckDailyGoal(now);
@@ -259,11 +280,23 @@ public class UsageTrackerService : IDisposable
         if (shouldPause && !_isPaused)
         {
             EnterPause();
+            DiagnosticLog.Write($"Takip duraklatıldı ({PauseReasons()}), bundan sonrası Uykuda sayılacak");
         }
         else if (!shouldPause && _isPaused)
         {
+            TimeSpan paused = TimeSpan.FromMilliseconds(Math.Max(0, Environment.TickCount64 - _pauseStartMono));
             ExitPause();
+            DiagnosticLog.Write($"Takip devam ediyor, {DiagnosticLog.Format(paused)} Uykuda olarak yazıldı");
         }
+    }
+
+    private string PauseReasons()
+    {
+        var reasons = new List<string>();
+        if (_isLocked) reasons.Add("oturum kilitli");
+        if (_isDisplayOff) reasons.Add("ekran kapalı");
+        if (_isSuspended) reasons.Add("sistem uykuda");
+        return string.Join(", ", reasons);
     }
 
     private void EnterPause()
@@ -321,6 +354,9 @@ public class UsageTrackerService : IDisposable
 
     private void OnDisplayPowerStateChanged(bool isDisplayOn)
     {
+        DiagnosticLog.Write(
+            $"Ekran durumu: {(isDisplayOn ? "açık/kısık" : "kapalı")} " +
+            $"(son girdiden beri {DiagnosticLog.Format(IdleDetector.GetIdleTime())})");
         _isDisplayOff = !isDisplayOn;
         UpdatePauseState();
     }
@@ -389,6 +425,7 @@ public class UsageTrackerService : IDisposable
 
     private void OnSessionSwitch(object sender, SessionSwitchEventArgs e)
     {
+        DiagnosticLog.Write($"Oturum olayı: {e.Reason}");
         if (e.Reason is SessionSwitchReason.SessionLock or SessionSwitchReason.SessionLogoff or SessionSwitchReason.ConsoleDisconnect)
         {
             _isLocked = true;
@@ -403,6 +440,10 @@ public class UsageTrackerService : IDisposable
 
     private void OnPowerModeChanged(object sender, PowerModeChangedEventArgs e)
     {
+        if (e.Mode != PowerModes.StatusChange)
+        {
+            DiagnosticLog.Write($"Güç olayı: {e.Mode}");
+        }
         if (e.Mode == PowerModes.Suspend)
         {
             _isSuspended = true;
@@ -430,6 +471,7 @@ public class UsageTrackerService : IDisposable
 
     private void OnSessionEnding(object sender, SessionEndingEventArgs e)
     {
+        DiagnosticLog.Write($"Oturum kapanıyor: {e.Reason}");
         FlushCurrentState();
     }
 
@@ -519,6 +561,7 @@ public class UsageTrackerService : IDisposable
     {
         _timer.Stop();
         FlushCurrentState();
+        DiagnosticLog.Write("Uygulama kapanıyor");
 
         _powerListener.DisplayPowerStateChanged -= OnDisplayPowerStateChanged;
         _powerListener.Dispose();

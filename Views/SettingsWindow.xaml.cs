@@ -174,6 +174,29 @@ public partial class SettingsWindow : Window
         }
     }
 
+    private void DiagnosticLogButton_Click(object sender, RoutedEventArgs e)
+    {
+        string? path = DiagnosticLog.FilePath;
+        if (path == null || !File.Exists(path))
+        {
+            System.Windows.MessageBox.Show(this,
+                "Henüz tanılama kaydı yok. Kilit, ekran kapanması, uyku veya Boşta geçişi olduğunda kayıt tutulmaya başlar.",
+                "Tanılama Günlüğü", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+
+        try
+        {
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(path) { UseShellExecute = true });
+        }
+        catch (Exception ex)
+        {
+            System.Windows.MessageBox.Show(this,
+                $"Günlük dosyası açılamadı:\n{path}\n\n{ex.Message}",
+                "Tanılama Günlüğü", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+    }
+
     private void RestoreButton_Click(object sender, RoutedEventArgs e)
     {
         var dialog = new Microsoft.Win32.OpenFileDialog
