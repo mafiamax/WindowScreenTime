@@ -12,6 +12,13 @@ Yazım kuralları:
 
 ---
 
+## Sürüm 1.5.3 (10 Aralık 2026)
+
+Yenilikler:
+- Tanılama günlüğü: ekranın kapanıp açılması, kilitleme, uyku, Boşta'ya geçiş ve Aktif'e dönüş gibi olaylar saatleriyle kaydediliyor. Böylece bir sürenin neden Boşta veya Uykuda sayıldığı sonradan görülebiliyor. Günlük, Ayarlar penceresindeki "Tanılama Günlüğünü Aç" düğmesiyle açılıyor; yalnızca bu olaylar olduğunda yazıldığı için diskte çok az yer kaplıyor
+
+---
+
 ## Sürüm 1.5.2 (2 Aralık 2026)
 
 Düzeltmeler:
