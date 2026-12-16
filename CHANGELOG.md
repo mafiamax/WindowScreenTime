@@ -12,7 +12,7 @@ Yazım kuralları:
 
 ---
 
-## Yayınlanmamış
+## Sürüm 1.6.0 (16 Aralık 2026)
 
 Yenilikler:
 - Ayarlar → Genel bölümüne "Hafta sonlarını ortalamaya katma" seçeneği eklendi. İşaretlenirse Cumartesi ve Pazar günleri günlük ortalamalara katılmıyor; hafta sonu kısa süreli açılışlar artık hafta içi ortalamasını düşürmüyor. Bu günler tabloda, grafikte ve toplam sürelerde görünmeye devam ediyor. Seçenek açıkken ortalamaların yanında "hafta içi" yazıyor
