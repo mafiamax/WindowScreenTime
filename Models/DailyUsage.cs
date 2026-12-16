@@ -34,6 +34,9 @@ public class DailyUsage : INotifyPropertyChanged
             : DateTime.Today;
 
     [JsonIgnore]
+    public bool IsWeekend => ParsedDate.DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday;
+
+    [JsonIgnore]
     public string DisplayDate => ParsedDate.ToString("dd MMM yyyy, ddd", TrCulture);
 
     [JsonIgnore]

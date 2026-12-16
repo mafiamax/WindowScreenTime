@@ -89,6 +89,7 @@
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
 
                             <TextBlock Grid.Row="0" Style="{StaticResource RowLabel}" Text="Windows ile başlat"
@@ -146,8 +147,17 @@
                                 <ComboBoxItem Content="12 saat" Tag="720"/>
                             </ComboBox>
 
-                            <TextBlock Grid.Row="4" Style="{StaticResource RowLabel}" Text="Tema"/>
-                            <ComboBox x:Name="ThemeComboBox" Grid.Row="4" Grid.Column="1"
+                            <TextBlock Grid.Row="4" Style="{StaticResource RowLabel}" Text="Hafta sonlarını ortalamaya katma"
+                                       ToolTip="İşaretlenirse Cumartesi ve Pazar günleri günlük ortalamalara katılmaz. Bu günler tabloda, grafikte ve toplam sürelerde görünmeye devam eder."/>
+                            <CheckBox x:Name="ExcludeWeekendsCheckBox" Grid.Row="4" Grid.Column="1"
+                                      VerticalAlignment="Center"
+                                      Cursor="Hand"
+                                      ToolTip="İşaretlenirse Cumartesi ve Pazar günleri günlük ortalamalara katılmaz. Bu günler tabloda, grafikte ve toplam sürelerde görünmeye devam eder."
+                                      Checked="ExcludeWeekendsCheckBox_Changed"
+                                      Unchecked="ExcludeWeekendsCheckBox_Changed"/>
+
+                            <TextBlock Grid.Row="5" Style="{StaticResource RowLabel}" Text="Tema"/>
+                            <ComboBox x:Name="ThemeComboBox" Grid.Row="5" Grid.Column="1"
                                       VerticalAlignment="Center"
                                       SelectionChanged="ThemeComboBox_SelectionChanged">
                                 <ComboBoxItem Content="Koyu" Tag="Dark"/>

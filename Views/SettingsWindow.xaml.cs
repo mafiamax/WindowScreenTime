@@ -43,7 +43,9 @@ public partial class SettingsWindow : Window
         string goalText = s.DailyGoalMinutes <= 0 ? "Kapalı"
             : s.DailyGoalMinutes % 60 == 0 ? $"{s.DailyGoalMinutes / 60} saat"
             : DailyUsage.FormatDuration(s.DailyGoalMinutes * 60L);
-        return $"Boşta sayma: {s.IdleTimeoutMinutes} dk  •  Mola: {breakText}  •  Hedef: {goalText}  •  " +
+        // "Ortalama: Hafta içi" yalnızca seçenek açıkken gösterilir (çubuk kalabalıklaşmasın)
+        string averagePart = s.ExcludeWeekends ? "  •  Ortalama: Hafta içi" : "";
+        return $"Boşta sayma: {s.IdleTimeoutMinutes} dk  •  Mola: {breakText}  •  Hedef: {goalText}{averagePart}  •  " +
                $"Tema: {theme}  •  Windows ile başlat: {(s.RunOnStartup ? "Açık" : "Kapalı")}";
     }
 
@@ -59,6 +61,7 @@ public partial class SettingsWindow : Window
         SelectComboByTag(DailyGoalComboBox,
             _storage.Settings.DailyGoalMinutes.ToString(CultureInfo.InvariantCulture), fallbackIndex: 0);
         SelectComboByTag(ThemeComboBox, ThemeService.Normalize(_storage.Settings.Theme), fallbackIndex: 0);
+        ExcludeWeekendsCheckBox.IsChecked = _storage.Settings.ExcludeWeekends;
 
         _isLoadingSettings = false;
     }
@@ -119,6 +122,15 @@ public partial class SettingsWindow : Window
         _storage.Settings.DailyGoalMinutes = minutes;
         // Yeni hedef için bugün yeniden bildirim gösterilebilsin
         _storage.Settings.DailyGoalNotifiedDate = null;
+        _storage.SaveSettingsFileOnly();
+        _onSettingsChanged();
+    }
+
+    private void ExcludeWeekendsCheckBox_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_isLoadingSettings) return;
+
+        _storage.Settings.ExcludeWeekendsFromAverage = ExcludeWeekendsCheckBox.IsChecked == true;
         _storage.SaveSettingsFileOnly();
         _onSettingsChanged();
     }

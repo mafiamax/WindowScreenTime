@@ -407,6 +407,9 @@ public class DataStorageService
                     Settings.DailyGoalNotifiedDate = null;
                 }
                 Settings.RunOnStartup = s.RunOnStartup;
+                // Bu seçeneğin olmadığı eski yedeklerde (null) mevcut tercih korunur
+                if (s.ExcludeWeekendsFromAverage.HasValue)
+                    Settings.ExcludeWeekendsFromAverage = s.ExcludeWeekendsFromAverage;
 
                 // Başlangıç kısayoluna yalnızca "Windows ile başlat" gerçekten değiştiyse dokunulur
                 if (startupChanged) SaveSettings();

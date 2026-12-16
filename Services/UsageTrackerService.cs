@@ -544,17 +544,25 @@ public class UsageTrackerService : IDisposable
         return _storage.GetOrCreateDay(DateTime.Today);
     }
 
-    public string GetAverageActiveFormatted(int days)
+    /// <summary>
+    /// Günlük ortalama Aktif süre ve ortalamaya giren gün sayısı (kural: <see cref="UsageAverages.SelectDays"/>).
+    /// IncludesToday: henüz geçmiş gün olmadığı için bugünün kullanıldığını belirtir.
+    /// </summary>
+    /// <param name="days">Pencere uzunluğu (takvim günü).</param>
+    /// <param name="completedDaysOnly">
+    /// true: pencere bugünden önceki <paramref name="days"/> tamamlanmış günü kapsar (ör. 7 gün = her zaman
+    /// tam bir hafta; hafta içi seçeneği açıkken 5 iş günü). false: bugün dahil son <paramref name="days"/>
+    /// takvim günü; bugün çıkarıldığı için bir gün eksik kalır ama tablodaki "Son 30 gün" ile aynı aralıktır.
+    /// </param>
+    public (long AverageSeconds, int DayCount, bool IncludesToday) GetActiveAverage(int days, bool completedDaysOnly = false)
     {
-        var recent = _storage.GetRecentDays(days)
-            .Where(d => d.ActiveSeconds > 0)
-            .ToList();
-
-        if (recent.Count == 0)
-            return "0 dk";
-
-        long avgSeconds = (long)recent.Average(d => d.ActiveSeconds);
-        return DailyUsage.FormatDuration(avgSeconds);
+        DateTime today = DateTime.Today;
+        // Bugün + önceki 'days' gün alınır; bugün SelectDays tarafından (geçmiş gün varsa) çıkarılır
+        var window = _storage.GetRecentDays(completedDaysOnly ? days + 1 : days);
+        var selected = UsageAverages.SelectDays(window, _storage.Settings.ExcludeWeekends, today);
+        string todayKey = today.ToString("yyyy-MM-dd");
+        return (UsageAverages.AverageActiveSeconds(selected), selected.Count,
+            selected.Any(d => d.DateKey == todayKey));
     }
 
     public void Dispose()

@@ -104,10 +104,23 @@ public partial class MainWindow : Window
             : "";
         TodayIdleSubtext.Text = $"Boşta: {today.IdleFormatted}  •  Uykuda: {today.SleepFormatted}{goalPart}";
 
-        string avg7 = _tracker.GetAverageActiveFormatted(7);
-        string avg30 = _tracker.GetAverageActiveFormatted(30);
-        Avg7DaysText.Text = avg7;
-        Avg30DaysSubtext.Text = $"Son 7 gün ortalaması  •  30 Gün: {avg30}";
+        bool weekdaysOnly = _storage.Settings.ExcludeWeekends;
+        // 7 gün: bugünden önceki tam bir hafta. 30 gün: tablodaki "Son 30 gün" ile aynı aralık (özetle birebir tutar)
+        var avg7 = _tracker.GetActiveAverage(7, completedDaysOnly: true);
+        var avg30 = _tracker.GetActiveAverage(30);
+        Avg7DaysText.Text = DailyUsage.FormatDuration(avg7.AverageSeconds);
+        // Hafta içi metni kısa tutulur: en küçük pencere genişliğinde (880 px) kart alt satırı tek satıra sığsın
+        Avg30DaysSubtext.Text = weekdaysOnly
+            ? $"Son 7 gün (hafta içi)  •  30 Gün: {DailyUsage.FormatDuration(avg30.AverageSeconds)}"
+            : $"Son 7 gün ortalaması  •  30 Gün: {DailyUsage.FormatDuration(avg30.AverageSeconds)}";
+        string dayWord = weekdaysOnly ? "iş günü" : "gün";
+        string todayNote = avg7.IncludesToday || avg30.IncludesToday
+            ? "Henüz tamamlanmış geçmiş gün olmadığı için bugün kullanıldı."
+            : "Henüz bitmemiş olan bugün ortalamaya katılmaz.";
+        AverageCard.ToolTip =
+            $"Son 7 gün: {avg7.DayCount} {dayWord}, son 30 gün: {avg30.DayCount} {dayWord} üzerinden hesaplandı.\n" +
+            "Hiç kullanılmayan günler" + (weekdaysOnly ? ", Cumartesi ve Pazar" : "") + " ortalamaya katılmaz. " +
+            todayNote;
 
         TodayFirstSeenText.Text = today.FirstSeenFormatted;
         TodayLastSeenText.Text = today.LastSeenFormatted;
@@ -190,13 +203,14 @@ public partial class MainWindow : Window
 
     private void UpdateHistorySummary(string label, List<DailyUsage> items)
     {
+        // Toplam, dönemdeki tüm günleri kapsar; ortalama ve gün sayısı ortak ortalama kuralına uyar
         long totalActive = items.Sum(d => d.ActiveSeconds);
-        var activeDays = items.Where(d => d.ActiveSeconds > 0).ToList();
-        string avg = activeDays.Count > 0
-            ? DailyUsage.FormatDuration((long)activeDays.Average(d => d.ActiveSeconds))
-            : "0 dk";
-        HistorySummaryText.Text =
-            $"{label}: {DailyUsage.FormatDuration(totalActive)} aktif  •  Günlük ort.: {avg}  •  {activeDays.Count} gün";
+        bool weekdaysOnly = _storage.Settings.ExcludeWeekends;
+        var averageDays = UsageAverages.SelectDays(items, weekdaysOnly, DateTime.Today);
+        string avg = DailyUsage.FormatDuration(UsageAverages.AverageActiveSeconds(averageDays));
+        HistorySummaryText.Text = weekdaysOnly
+            ? $"{label}: {DailyUsage.FormatDuration(totalActive)} aktif  •  Hafta içi ort.: {avg}  •  {averageDays.Count} iş günü"
+            : $"{label}: {DailyUsage.FormatDuration(totalActive)} aktif  •  Günlük ort.: {avg}  •  {averageDays.Count} gün";
     }
 
     private void HistoryRangeComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)

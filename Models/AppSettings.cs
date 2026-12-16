@@ -41,4 +41,13 @@ public class AppSettings
     /// bildirim gösterilmez; hedef değiştirilince temizlenir.
     /// </summary>
     public string? DailyGoalNotifiedDate { get; set; }
+
+    /// <summary>
+    /// Cumartesi ve Pazar günleri ortalamalara katılmasın mı? null = hiç ayarlanmadı (kapalı sayılır).
+    /// Nullable tutulur: bu alanın olmadığı eski bir yedek geri yüklenince mevcut tercih korunur.
+    /// </summary>
+    public bool? ExcludeWeekendsFromAverage { get; set; }
+
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool ExcludeWeekends => ExcludeWeekendsFromAverage == true;
 }

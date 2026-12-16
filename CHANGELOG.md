@@ -12,6 +12,18 @@ Yazım kuralları:
 
 ---
 
+## Yayınlanmamış
+
+Yenilikler:
+- Ayarlar → Genel bölümüne "Hafta sonlarını ortalamaya katma" seçeneği eklendi. İşaretlenirse Cumartesi ve Pazar günleri günlük ortalamalara katılmıyor; hafta sonu kısa süreli açılışlar artık hafta içi ortalamasını düşürmüyor. Bu günler tabloda, grafikte ve toplam sürelerde görünmeye devam ediyor. Seçenek açıkken ortalamaların yanında "hafta içi" yazıyor
+- Ortalama kartının üzerine gelince ortalamanın kaç günden hesaplandığı görünüyor
+
+Düzeltmeler:
+- Henüz bitmemiş olan bugün artık ortalamalara katılmıyor; gün içinde ortalama yanıltıcı şekilde düşük görünmüyor. Henüz geçmiş gün yoksa (ör. yeni kurulumda) bugün kullanılmaya devam ediyor
+- "Son 7 gün" ortalaması artık bugünden önceki tam bir haftadan (7 gün; hafta içi seçeneği açıkken 5 iş günü) hesaplanıyor
+
+---
+
 ## Sürüm 1.5.3 (10 Aralık 2026)
 
 Yenilikler:
